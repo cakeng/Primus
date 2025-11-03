@@ -1,0 +1,1119 @@
+jongseok_park2_qle@gpu-50:~/Primus$ EXP=examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml bash ./examples/run_local_pretrain.sh
+========== Cluster info ==========
+MASTER_ADDR: localhost
+MASTER_PORT: 1234
+NNODES: 1
+GPUS_PER_NODE: 8
+
+[NODE-0(gpu-50)]: begin, time=2025.11.02 19:18:32
+[NODE-0(gpu-50)] [INFO] ==========Training cluster info==========
+[NODE-0(gpu-50)] [INFO] MASTER_ADDR: localhost
+[NODE-0(gpu-50)] [INFO] MASTER_PORT: 1234
+[NODE-0(gpu-50)] [INFO] NNODES: 1
+[NODE-0(gpu-50)] [INFO] NODE_RANK: 0
+[NODE-0(gpu-50)] [INFO] GPUS_PER_NODE: 8
+
+[NODE-0(gpu-50)] [INFO] Pip installing required packages ...
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+[NODE-0(gpu-50)] [INFO] ==========Training info==========
+[NODE-0(gpu-50)] [INFO] EXP: examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml
+[NODE-0(gpu-50)] [INFO] TRAIN_LOG: output/log_torchrun_pretrain_deepseek_v2_lite-pretrain.txt
+[NODE-0(gpu-50)] [INFO] PRIMUS_PATH: /shared/amdgpu/home/jongseok_park2_qle/Primus
+[NODE-0(gpu-50)] [INFO] DATA_PATH: /shared/amdgpu/home/jongseok_park2_qle/Primus/data
+[NODE-0(gpu-50)] [INFO] HF_HOME: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+
+Info: Skipping bonded or storage device mlx5_bond_0
+[NODE-0(gpu-50)] [INFO] ==========NCCL and Network Settings==========
+[NODE-0(gpu-50)] [INFO] NCCL_DEBUG: 
+[NODE-0(gpu-50)] [INFO] NCCL_CHECKS_DISABLE: 1
+[NODE-0(gpu-50)] [INFO] NCCL_IB_GID_INDEX: 3
+[NODE-0(gpu-50)] [INFO] NCCL_CROSS_NIC: 0
+[NODE-0(gpu-50)] [INFO] NCCL_IB_HCA: mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_6:1,mlx5_9:1
+[NODE-0(gpu-50)] [INFO] NCCL_SOCKET_IFNAME: ens6np0
+[NODE-0(gpu-50)] [INFO] GLOO_SOCKET_IFNAME: ens6np0
+
+[NODE-0(gpu-50)] [INFO] ==========AMD-specific GPU optimizations==========
+[NODE-0(gpu-50)] [INFO] HSA_ENABLE_SDMA: 1
+[NODE-0(gpu-50)] [INFO] HSA_NO_SCRATCH_RECLAIM: 0
+[NODE-0(gpu-50)] [INFO] RCCL_MSCCL_ENABLE: 0
+[NODE-0(gpu-50)] [INFO] RCCL_MSCCLPP_ENABLE: 0
+[NODE-0(gpu-50)] [INFO] RCCL_MSCCLPP_FORCE_ENABLE: 0
+[NODE-0(gpu-50)] [INFO] RCCL_MSCCLPP_THRESHOLD: 1073741824
+[NODE-0(gpu-50)] [INFO] MSCCLPP_DISABLE_CHANNEL_CACHE: FALSE
+[NODE-0(gpu-50)] [INFO] TORCH_NCCL_USE_TENSOR_REGISTER_ALLOCATOR_HOOK: 0
+
+[NODE-0(gpu-50)] [INFO] ==========Performance tuning==========
+[NODE-0(gpu-50)] [INFO] GPU_MAX_HW_QUEUES: 2
+[NODE-0(gpu-50)] [INFO] CUDA_DEVICE_MAX_CONNECTIONS: 1
+[NODE-0(gpu-50)] [INFO] TORCH_NCCL_HIGH_PRIORITY: 1
+[NODE-0(gpu-50)] [INFO] CUDA_DEVICE_MAX_CONNECTIONS: 1
+[NODE-0(gpu-50)] [INFO] TORCH_NCCL_HIGH_PRIORITY: 1
+[NODE-0(gpu-50)] [INFO] NCCL_PXN_DISABLE: 1
+[NODE-0(gpu-50)] [INFO] NCCL_P2P_NET_CHUNKSIZE: 524288
+[NODE-0(gpu-50)] [INFO] NVTE_CK_USES_BWD_V3: 1
+[NODE-0(gpu-50)] [INFO] NVTE_USE_CAST_TRANSPOSE_TRITON: 1
+[NODE-0(gpu-50)] [INFO] NVTE_USE_OPTIMIZED_HIPIFIED_CAST_TRANSPOSE: 0
+[NODE-0(gpu-50)] [INFO] PRIMUS_TURBO_ATTN_V3_ATOMIC_FP32: 
+
+[NODE-0(gpu-50)] [INFO] Skip bnxt rebuild. REBUILD_BNXT=0, PATH_TO_BNXT_TAR_PACKAGE=
+[NODE-0(gpu-50)] [INFO] ========== Training tuning info ==========
+[NODE-0(gpu-50)] [INFO] TE_HIPBLASLT_TUNING: 
+[NODE-0(gpu-50)] [INFO] TE_HIPBLASLT_TUNING_RUN_COUNT: 10
+[NODE-0(gpu-50)] [INFO] TE_HIPBLASLT_TUNING_ALGO_COUNT: 50
+[NODE-0(gpu-50)] [INFO] PRIMUS_HIPBLASLT_TUNING_STAGE: 
+[NODE-0(gpu-50)] [INFO] HIPBLASLT_LOG_MASK: 
+[NODE-0(gpu-50)] [INFO] HIPBLASLT_LOG_FILE: 
+[NODE-0(gpu-50)] [INFO] HIPBLASLT_LOG_LEVEL: 
+[NODE-0(gpu-50)] [INFO] HIPBLASLT_TUNING_OVERRIDE_FILE: 
+
+[NODE-0(gpu-50)] [INFO] Running backend prepare: /shared/amdgpu/home/jongseok_park2_qle/Primus/examples/megatron/prepare.py
+[NODE-0(gpu-50)] [INFO] ========== Prepare Megatron dataset ==========
+[NODE-0(gpu-50)] [INFO] BACKEND_PATH None
+[NODE-0(gpu-50)] [INFO] PRIMUS_PATH is set to: /shared/amdgpu/home/jongseok_park2_qle/Primus
+[NODE-0(gpu-50)] [INFO] DATA_PATH is set to: /shared/amdgpu/home/jongseok_park2_qle/Primus/data
+[NODE-0(gpu-50)] [INFO] EXP is set to: /shared/amdgpu/home/jongseok_park2_qle/Primus/examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml
+[NODE-0(gpu-50)] [INFO] PATCH-ARGS is set to: /tmp/primus_patch_args.yt6C4w.yaml
+[NODE-0(gpu-50)] [INFO] 'mock_data: true', Skipping dataset preparation.
+[NODE-0(gpu-50)] [INFO] No backend_path provided, falling back to: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[NODE-0(gpu-50)] [INFO] Building Megatron dataset helper in /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/datasets
+make: Nothing to be done for 'default'.
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[NODE-0(gpu-50)] [INFO] Loading patch args from /tmp/primus_patch_args.yt6C4w.yaml
+[NODE-0(gpu-50)] [INFO] Patched TRAIN args:  --backend_path /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[NODE-0(gpu-50)] [INFO] Launching distributed training with command: torchrun --nproc_per_node 8 --nnodes 1 --node_rank 0 --master_addr localhost --master_port 1234  primus/cli/main.py train pretrain --config examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml  --backend_path /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM 
+W1103 01:18:50.211000 231 torch/distributed/run.py:803] 
+W1103 01:18:50.211000 231 torch/distributed/run.py:803] *****************************************
+W1103 01:18:50.211000 231 torch/distributed/run.py:803] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1103 01:18:50.211000 231 torch/distributed/run.py:803] *****************************************
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus CLI] HF_HOME already set: /shared/amdgpu/home/jongseok_park2_qle/Primus/data/huggingface
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+
+[Primus] sys.path.insert: /shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+[WARNING  | transformer_engine.pytorch.dot_product_attention.utils]: Supported flash-attn versions are >= 2.1.1, <= 2.8.0.post2. Found flash-attn 2.8.3.
+Successfully preprocessed all matching files.
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/inference/unified_memory.py:83: UserWarning: Failed to create unified memory mempool.
+  warnings.warn("Failed to create unified memory mempool.")
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_aiter_enum
+[aiter] start build [module_aiter_enum] under /opt/venv/lib/python3.10/site-packages/aiter/jit/build/module_aiter_enum
+Successfully preprocessed all matching files.
+[aiter] finish build [module_aiter_enum], cost 24.41960975s
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/opt/venv/lib/python3.10/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0
+  warnings.warn("Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0", UserWarning)
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/energy_monitor.py:9: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  from pynvml import (
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+/opt/venv/lib/python3.10/site-packages/torchao/utils.py:408: UserWarning: TORCH_VERSION_AT_LEAST_2_5 is deprecated and will be removed in torchao 0.14.0
+  warnings.warn(self.msg)
+[20251103 01:19:35][rank-0/8][WARNING] [trainer.py:438]: MegatronTrainer: monkey patch TopKRouter...
+[20251103 01:19:35][rank-0/8][WARNING] [trainer.py:308]: MegatronTrainer: monkey patch get_extra_te_kwargs...
+[20251103 01:19:35][rank-0/8][WARNING] [trainer.py:541]: MegatronTrainer: Patching FileSystemWriterAsync...
+[20251103 01:19:35][rank-0/8][WARNING] [trainer.py:553]: MegatronTrainer: Patch FileSystemWriterAsync successfully.
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:647] : -run update_primus_config...
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:755] : -rank:              0
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:756] : -local_rank:        0
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:757] : -world_size:        8
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:774] : -save:              /shared/amdgpu/home/jongseok_park2_qle/Primus/output/amd/root/deepseek_v2_lite-pretrain/checkpoints
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:781] : -auto_continue_train:False
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:817] : -disable_tensorboard:True
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:818] :   -tensorboard_dir: None
+[20251103 01:19:35][rank-0/8][DEBUG] [---------trainer.py:834] : args.wandb_project is disabled, as args.disable_wandb=True.
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:835] : -disable_wandb:     True
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:841] :   -wandb_project:   None
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:842] :   -wandb_exp_name:  None
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:843] :   -wandb_save_dir:  None
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:844] :   -wandb_entity:    None
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:847] : -disable_mlflow:    True
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:861] :   -mlflow_run_name: None
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:862] :   -mlflow_experiment_name:None
+[20251103 01:19:35][rank-0/8][INFO ] [-----import_utils.py:30] : [Primus][MegatronCompat] Loaded model_provider from model_provider
+[20251103 01:19:35][rank-0/8][INFO ] [-----import_utils.py:30] : [Primus][MegatronCompat] Loaded gpt_builder from gpt_builders
+[20251103 01:19:35][rank-0/8][INFO ] [---------trainer.py:655] : -run initialize_megatron...
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1089] : -load:              None
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1090] : -use_checkpoint_args:False
+[20251103 01:19:35][rank-0/8][DEBUG] [-------arguments.py:416] : using world size: 8, data-parallel size: 8, context-parallel size: 1, hierarchical context-parallel sizes: None, tensor-model-parallel size: 1, pipeline-model-parallel size: 1
+[20251103 01:19:35][rank-0/8][DEBUG] [-------arguments.py:599] : Number of virtual stages per pipeline stage: None
+[20251103 01:19:35][rank-0/8][DEBUG] [-------arguments.py:723] : accumulate and all-reduce gradients in fp32 for bfloat16 data type.
+[20251103 01:19:35][rank-0/8][DEBUG] [-------arguments.py:734] : using torch.bfloat16 for parameters ...
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1192] : ------------------------ arguments ------------------------
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   account_for_embedding_in_pipeline_split ......... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   account_for_loss_in_pipeline_split .............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   accumulate_allreduce_grads_in_fp32 .............. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   adam_beta1 ...................................... 0.9
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   adam_beta2 ...................................... 0.95
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   adam_eps ........................................ 1e-08
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   add_bias_linear ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   add_position_embedding .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   add_qkv_bias .................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   adlr_autoresume ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   adlr_autoresume_interval ........................ 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   align_grad_reduce ............................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   align_param_gather .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   allow_padding_num_layers ........................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   app_tag_run_name ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   app_tag_run_version ............................. 0.0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   apply_layernorm_1p .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   apply_query_key_layer_scaling ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   apply_residual_connection_post_layernorm ........ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   apply_rope_fusion ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   async_save ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   async_tensor_model_parallel_allreduce ........... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   attention_backend ............................... auto
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   attention_dropout ............................... 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   attention_softmax_in_fp32 ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   attn_logit_softcapping .......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   auto_continue_train ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   auto_detect_ckpt_format ......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   auto_offload_time ............................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   barrier_with_L1_time ............................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bert_binary_head ................................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bert_embedder_type .............................. megatron
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bert_load ....................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bf16 ............................................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bias_dropout_fusion ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bias_gelu_fusion ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   bias_swiglu_fusion .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   biencoder_projection_dim ........................ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   biencoder_shared_query_context_model ............ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   block_data_path ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   calc_ft_timeouts ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   calculate_per_token_loss ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   check_for_large_grads ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   check_for_nan_in_loss_and_grad .................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   check_for_spiky_loss ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   check_weight_hash_across_dp_replicas_interval ... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_assume_constant_structure .................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_convert_format ............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_convert_save ............................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_convert_update_legacy_dist_opt_format ...... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_format ..................................... torch
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_fully_parallel_load ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_fully_parallel_save ........................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_fully_parallel_save_deprecated ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ckpt_step ....................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   classes_fraction ................................ 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   clip_grad ....................................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   clone_scatter_output_in_embedding ............... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   config_logger_dir ............................... 
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   consumed_train_samples .......................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   consumed_valid_samples .......................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   context_parallel_size ........................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cp_comm_type .................................... p2p
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cpu_offload ..................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   create_attention_mask_in_dataloader ............. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cross_entropy_fusion_impl ....................... te
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cross_entropy_loss_fusion ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cuda_graph_scope ................................ full
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   cuda_graph_warmup_steps ......................... 3
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_args_path .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_cache_path ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_parallel_random_init ....................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_parallel_sharding_strategy ................. no_shard
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_parallel_size .............................. 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_path ....................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_per_class_fraction ......................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   data_sharding ................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dataloader_type ................................. cyclic
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ddp_average_in_collective ....................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ddp_bucket_size ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ddp_num_buckets ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ddp_pad_buckets_for_high_nccl_busbw ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   debug_scheduler_table ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoder_first_pipeline_num_layers ............... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoder_last_pipeline_num_layers ................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoder_num_layers .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoder_pipeline_manual_split_list .............. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoder_seq_length .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoupled_lr .................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decoupled_min_lr ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   decrease_batch_size_if_needed ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   defer_embedding_wgrad_compute ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   delay_wgrad_compute ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   deprecated_use_mcore_models ..................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   deterministic_mode .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_bottleneck_size ............................ 256
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_freeze_last_layer .......................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_head_hidden_size ........................... 2048
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_local_crops_number ......................... 10
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_local_img_size ............................. 96
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_norm_last_layer ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_teacher_temp ............................... 0.07
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_warmup_teacher_temp ........................ 0.04
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dino_warmup_teacher_temp_epochs ................. 30
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_compile_dependencies .................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_last_saving ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_mamba_mem_eff_path ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_mlflow .................................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_primus_topk_router ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_profiler_activity_cpu ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_straggler_on_startup .................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_tensorboard ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   disable_wandb ................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dist_ckpt_format_deprecated ..................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dist_ckpt_strictness ............................ assume_ok_unexpected
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   distribute_saved_activations .................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   distributed_backend ............................. nccl
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   distributed_timeout_minutes ..................... 60
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   dump_pp_data .................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   embedding_path .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   empty_unused_memory_level ....................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_1f1b_v ................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_cuda_graph ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_exactly_numeric_match .................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_experimental ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_ft_package ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_gloo_process_groups ...................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_one_logger ............................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_optimizer_post_validation ................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_primus_turbo ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_turbo_attention_float8 ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_zb_runtime ............................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   enable_zero_bubble .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   encoder_num_layers .............................. 27
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   encoder_pipeline_model_parallel_size ............ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   encoder_seq_length .............................. 4096
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   encoder_tensor_model_parallel_size .............. 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   end_weight_decay ................................ 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   eod_mask_loss ................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   error_injection_rate ............................ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   error_injection_type ............................ transient_error
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   eval_interval ................................... 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   eval_iters ...................................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   evidence_data_path .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exit_duration_in_mins ........................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exit_interval ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exit_on_missing_checkpoint ...................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exit_signal_handler ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exp_avg_dtype ................................... torch.float32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   exp_avg_sq_dtype ................................ torch.float32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   expert_model_parallel_size ...................... 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   expert_tensor_parallel_size ..................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   external_cuda_graph ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ffn_hidden_size ................................. 10944
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   file_sink_level ................................. DEBUG
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   final_logit_softcapping ......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   finetune ........................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   first_last_layers_bf16 .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   flash_decode .................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp16 ............................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp16_lm_cross_entropy ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp32_residual_connection ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp4 ............................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp4_param ....................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp4_recipe ...................................... nvfp4
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8 ............................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_amax_compute_algo ........................... max
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_amax_history_len ............................ 1024
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_interval .................................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_margin ...................................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_param_gather ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_recipe ...................................... delayed
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fp8_wgrad ....................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   framework ....................................... megatron
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   full_validation ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   fused_padded_mla_attention ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   global_batch_size ............................... 640
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grad_reduce_in_bf16 ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   gradient_accumulation_fusion .................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   gradient_reduce_div_fusion ...................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   group_query_attention ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grouped_gemm_backend ............................ turbo-gg
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_clamp_eps_lower ............................ 0.01
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_clamp_eps_upper ............................ 0.01
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_default_temperature ........................ 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_default_top_p .............................. 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_entropy_term_weight ........................ 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_filter_groups_with_same_reward ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_group_size ................................. 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_iterations ................................. 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_kl_beta .................................... 0.001
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   grpo_prompts_per_step ........................... 32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   head_lr_mult .................................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   heterogeneous_layers_config_encoded_json ........ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   heterogeneous_layers_config_path ................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hidden_dropout .................................. 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hidden_size ..................................... 2048
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hierarchical_context_parallel_sizes ............. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   high_priority_stream_groups ..................... []
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hybrid_attention_ratio .......................... 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hybrid_mlp_ratio ................................ 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hybrid_override_pattern ......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   hysteresis ...................................... 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ict_head_size ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   ict_load ........................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   img_h ........................................... 224
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   img_w ........................................... 224
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   indexer_batch_size .............................. 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   indexer_log_interval ............................ 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_batch_times_seqlen_threshold .......... -1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching_buffer_guaranteed_fraction  0.2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching_buffer_overflow_factor  None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching_buffer_size_gb ....... 40.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching_max_requests_override  None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_dynamic_batching_max_tokens_override .. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_max_requests .......................... 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_max_seq_length ........................ 2560
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inference_rng_tracker ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   init_method_std ................................. 0.008
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   init_method_xavier_uniform ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   init_model_with_meta_device ..................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   initial_loss_scale .............................. 4294967296
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   inprocess_restart ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   interleave_group_size ........................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   is_hybrid_model ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   iter_per_epoch .................................. 1250
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   iterations_to_skip .............................. []
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   keep_fp8_transpose_cache_when_using_custom_fsdp . False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   kv_channels ..................................... 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   kv_lora_rank .................................... 512
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   langrl_env_config ............................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   langrl_inference_server_conversation_template ... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   langrl_inference_server_type .................... inplace_megatron
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lazy_mpu_init ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   legacy_tokenizer ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   load ............................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   load_main_params_from_ckpt ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   local_rank ...................................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_avg_reset_interval .......................... 50
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_avg_skip_iterations ......................... 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_batch_size_to_tensorboard ................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_interval .................................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_learning_rate_to_tensorboard ................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_loss_scale_to_tensorboard ................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_memory_to_tensorboard ....................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_num_zeros_in_grad ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_params_norm ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_progress .................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_straggler ................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_throughput .................................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_timers_to_tensorboard ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_validation_ppl_to_tensorboard ............... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   log_world_size_to_tensorboard ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   logging_level ................................... 10
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   loss_scale ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   loss_scale_window ............................... 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr .............................................. 1e-05
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_decay_iters .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_decay_samples ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_decay_style .................................. cosine
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_warmup_fraction .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_warmup_init .................................. 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_warmup_iters ................................. 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_warmup_samples ............................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_wsd_decay_iters .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_wsd_decay_samples ............................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   lr_wsd_decay_style .............................. exponential
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   main_grads_dtype ................................ torch.float32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   main_params_dtype ............................... torch.float32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   make_vocab_size_divisible_by .................... 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mamba_head_dim .................................. 64
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mamba_num_groups ................................ 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mamba_num_heads ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mamba_state_dim ................................. 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   manual_gc ....................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   manual_gc_eval .................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   manual_gc_interval .............................. 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mask_factor ..................................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mask_prob ....................................... 0.15
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mask_type ....................................... random
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   masked_softmax_fusion ........................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   max_position_embeddings ......................... 4096
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   max_tokens_to_oom ............................... 12000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   memory_snapshot_path ............................ snapshot.pickle
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   merge_file ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   micro_batch_size ................................ 4
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   microbatch_group_size_per_vp_stage .............. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   min_loss_scale .................................. 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   min_lr .......................................... 0.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mlflow_experiment_name .......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mlflow_run_name ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mmap_bin_files .................................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mock_data ....................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_aux_loss_coeff .............................. 0.001
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_enable_deepep ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_expert_capacity_factor ...................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_extended_tp ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_ffn_hidden_size ............................. 1408
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_grouped_gemm ................................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_input_jitter_eps ............................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_layer_freq .................................. [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_layer_recompute ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_pad_expert_input_to_capacity ................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_per_layer_logging ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_permute_fusion .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_bias_update_rate ..................... 0.001
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_dtype ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_enable_expert_bias ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_force_load_balancing ................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_group_topk ........................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_load_balancing_type .................. seq_aux_loss
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_num_groups ........................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_pre_softmax .......................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_score_function ....................... softmax
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_topk ................................. 6
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_router_topk_scaling_factor .................. 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_shared_expert_intermediate_size ............. 2816
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_shared_expert_overlap ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_token_dispatcher_type ....................... alltoall
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_token_drop_policy ........................... probs
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_use_fused_router_with_aux_score ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_use_legacy_grouped_gemm ..................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_use_upcycling ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   moe_z_loss_coeff ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mscale .......................................... 0.707
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mscale_all_dim .................................. 0.707
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mtp_loss_scaling_factor ......................... 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   mtp_num_layers .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   multi_latent_attention .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   multiple_validation_sets ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   name ............................................ pre_trainer
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   nccl_communicator_config_path ................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_fp8_weight_transpose_cache ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_load_optim ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_load_rng ..................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_persist_layer_norm ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_save_optim ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   no_save_rng ..................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   non_persistent_ckpt_type ........................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   non_persistent_global_ckpt_dir .................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   non_persistent_local_ckpt_algo .................. fully_parallel
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   non_persistent_local_ckpt_dir ................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   non_persistent_save_interval .................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   norm_epsilon .................................... 1e-06
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   normalization ................................... RMSNorm
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_attention_heads ............................. 16
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_channels .................................... 3
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_classes ..................................... 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_dataset_builder_threads ..................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_distributed_optimizer_instances ............. 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_experts ..................................... 64
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_layers ...................................... 27
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_layers_at_end_in_bf16 ....................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_layers_at_start_in_bf16 ..................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_layers_per_virtual_pipeline_stage ........... None
+[20251103 01:19:35][rank-7/8][DEBUG] [-----global_vars.py:236] : WARNING: one_logger package is required to enable e2e metrics tracking. please go to https://confluence.nvidia.com/display/MLWFO/Package+Repositories for details to install it
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_query_groups ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_seq_splits .................................. 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_virtual_stages_per_pipeline_rank ............ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   num_workers ..................................... 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   offload_chunk_num ............................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   offload_overlap_sr .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   offload_time .................................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   one_logger_async ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   one_logger_project .............................. megatron-lm
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   one_logger_run_name ............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   onnx_safe ....................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   openai_gelu ..................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   optimizer ....................................... adam
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   optimizer_cpu_offload ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   optimizer_offload_fraction ...................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   output_bert_embeddings .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_cpu_optimizer_d2h_h2d ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_grad_reduce ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_moe_expert_parallel_comm ................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_p2p_comm ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_param_gather ............................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   overlap_param_gather_with_optimizer_step ........ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   override_opt_param_scheduler .................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   parallel_output ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   params_dtype .................................... torch.bfloat16
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   patch_dim ....................................... 16
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   patch_zero_bubble ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   per_split_data_args_path ........................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   perform_initialization .......................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   perform_rl_step ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pin_cpu_grads ................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pin_cpu_params .................................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pipeline_model_parallel_comm_backend ............ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pipeline_model_parallel_layout .................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pipeline_model_parallel_size .................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pipeline_model_parallel_split_rank .............. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   position_embedding_type ......................... rope
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pp_warmup ....................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pre_communication_optimization .................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   pretrained_checkpoint ........................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   profile ......................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   profile_memory_iter ............................. -1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   profile_ranks ................................... [0]
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   profile_step_end ................................ 12
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   profile_step_start .............................. 10
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   q_lora_rank ..................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   qk_head_dim ..................................... 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   qk_l2_norm ...................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   qk_layernorm .................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   qk_pos_emb_head_dim ............................. 64
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   query_in_block_prob ............................. 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   quick_geglu ..................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rampup_batch_size ............................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rank ............................................ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   recompute_granularity ........................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   recompute_method ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   recompute_num_layers ............................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   record_memory_history ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   replication ..................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   replication_factor .............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   replication_jump ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rerun_mode ...................................... disabled
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   reset_attention_mask ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   reset_position_ids .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   result_rejected_tracker_filename ................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retriever_report_topk_accuracies ................ []
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retriever_score_scaling ......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retriever_seq_length ............................ 256
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_add_retriever ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_attention_gate ............................ 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_cyclic_train_iters ........................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_encoder_attention_dropout ................. 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_encoder_hidden_dropout .................... 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_encoder_layers ............................ 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_num_neighbors ............................. 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_num_retrieved_chunks ...................... 2
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_project_dir ............................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   retro_verify_neighbor_count ..................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_calculate_intra_group_similarity ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_importance_sampling_truncation_coef .......... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_inference_logprobs_is_correction ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_offload_kv_cache_during_training ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_offload_optimizer_during_inference ........... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_partial_rollouts ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_prompts_per_eval ............................. 32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_remove_kv_cache_during_training .............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rl_reset_cuda_graphs ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rope_scaling_factor ............................. 8.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rope_type ....................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rotary_base ..................................... 10000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rotary_interleaved .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rotary_percent .................................. 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rotary_scaling_factor ........................... 40.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   rotary_seq_len_interpolation_factor ............. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   router_logit_softcapping ........................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   run_workload_inspector_server ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   s3_cache_path ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   sample_rate ..................................... 1.0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   save ............................................ /shared/amdgpu/home/jongseok_park2_qle/Primus/output/amd/root/deepseek_v2_lite-pretrain/checkpoints
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   save_interval ................................... 20000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   save_retain_interval ............................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   scatter_gather_tensors_in_pipeline .............. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   seed ............................................ 1234
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   seq_length ...................................... 4096
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   sequence_parallel ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   sgd_momentum .................................... 0.9
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   sharp_enabled_group ............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   short_seq_prob .................................. 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   sink_level ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   skip_train ...................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   skipped_train_samples ........................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   spec ............................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   split ........................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   squared_relu .................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   standalone_embedding_stage ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   start_weight_decay .............................. 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   stderr_sink_level ............................... DEBUG
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   straggler_ctrlr_port ............................ 65535
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   straggler_minmax_count .......................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   suggested_communication_unit_size ............... 400000000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   swiglu .......................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   swin_backbone_type .............................. tiny
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   te_rng_tracker .................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tensor_model_parallel_size ...................... 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tensorboard_dir ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tensorboard_log_interval ........................ 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tensorboard_queue_size .......................... 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   test_data_path .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   test_mode ....................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tiktoken_num_special_tokens ..................... 1000
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tiktoken_pattern ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tiktoken_special_tokens ......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   timing_log_level ................................ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   timing_log_option ............................... minmax
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   titles_data_path ................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tokenizer_model ................................. deepseek-ai/DeepSeek-V2-Lite
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tokenizer_type .................................. DeepSeekV2Tokenizer
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   torch_profiler_record_shapes .................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   torch_profiler_use_gzip ......................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   torch_profiler_with_stack ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_bootstrap_backend ....................... nccl
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_bulk_dgrad .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_bulk_wgrad .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_overlap ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_overlap_ag .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_overlap_cfg ............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_overlap_rs .............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_overlap_rs_dgrad ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_split_ag ................................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   tp_comm_split_rs ................................ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   train_data_path ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   train_iters ..................................... 50
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   train_samples ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   train_sync_interval ............................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   trainable ....................................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   transformer_impl ................................ transformer_engine
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   transformer_pipeline_model_parallel_size ........ 1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   trust_remote_code ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   turbo_deepep_num_cu ............................. 32
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   turbo_deepep_use_comm_stream .................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   turbo_sync_free_moe_stage ....................... 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   untie_embeddings_and_output_weights ............. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_checkpoint_args ............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_checkpoint_opt_param_scheduler .............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_cpu_initialization .......................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_custom_fsdp ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_deprecated_20241209_moe_layer ............... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_dist_ckpt ................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_dist_ckpt_deprecated ........................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_distributed_optimizer ....................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_flash_attn .................................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_legacy_models ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_megatron_fsdp ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_mp_args_from_checkpoint_args ................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_one_sent_docs ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_persistent_ckpt_worker ...................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_precision_aware_optimizer ................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_pytorch_profiler ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_ring_exchange_p2p ........................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_rocm_mem_info ............................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_rocm_mem_info_iters ......................... [1, 2]
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_rope_scaling ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_rotary_position_embeddings .................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_sharp ....................................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_te_activation_func .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_tokenizer_model_from_checkpoint_args ........ True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_torch_fsdp2 ................................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_torch_optimizer_for_cpu_offload ............. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_tp_pp_dp_mapping ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_turbo_attention ............................. True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_turbo_deepep ................................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_turbo_fused_act_with_probs .................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_turbo_grouped_mlp ........................... True
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   use_turbo_parallel_linear ....................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   v_head_dim ...................................... 128
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   valid_data_path ................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   variable_seq_lengths ............................ False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   virtual_pipeline_model_parallel_size ............ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vision_backbone_type ............................ vit
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vision_pretraining .............................. False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vision_pretraining_type ......................... classify
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vocab_extra_ids ................................. 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vocab_file ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   vocab_size ...................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   wandb_entity .................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   wandb_exp_name .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   wandb_project ................................... None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   wandb_save_dir .................................. None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   weight_decay .................................... 0.1
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   weight_decay_incr_style ......................... constant
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   wgrad_deferral_limit ............................ 0
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   world_size ...................................... 8
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   yaml_cfg ........................................ None
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_adaptive_memory_limit_percentile .... 85
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_max_pending_backward ................ auto
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_pipeline_timers_end_iter ............ 110
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_pipeline_timers_start_iter .......... 100
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_v_schedule .......................... False
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1199] :   zero_bubble_v_schedule_mem_setup ................ half
+[20251103 01:19:35][rank-0/8][DEBUG] [------arguments.py:1200] : -------------------- end of arguments ---------------------
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1116] : -monkey patch megatron.training.global_vars._set_wandb_writer...
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1121] : -set_global_variables...
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1123] : -set_primus_global_variables...
+[20251103 01:19:35][rank-0/8][INFO ] [--------trainer.py:1128] : -build_tokenizer...
+[20251103 01:19:35][rank-0/8][INFO ] [--------tokenizer.py:40] : -building DeepSeekV2Tokenizer tokenizer...
+[20251103 01:19:36][rank-0/8][DEBUG] [--------tokenizer.py:63] :  > padded vocab (size: 100002) with 94 dummy tokens (new size: 100096)
+RerunStateMachine initialized in mode disabled
+[20251103 01:19:36][rank-0/8][INFO ] [--------trainer.py:1181] : -lazy_mpu_init:     None
+[20251103 01:19:36][rank-0/8][INFO ] [--------trainer.py:1158] : -initialize_distributed...
+[20251103 01:19:36][rank-0/8][DEBUG] [------initialize.py:329] : > initializing torch distributed ...
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[20251103 01:19:36][rank-0/8][DEBUG] [------initialize.py:380] : > initialized tensor model parallel with size 1
+[20251103 01:19:36][rank-0/8][DEBUG] [------initialize.py:384] : > initialized pipeline model parallel with size 1
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[20251103 01:19:36][rank-0/8][INFO ] [--------trainer.py:1162] : -seeds:             1234
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[20251103 01:19:43][rank-0/8][INFO ] [---------trainer.py:706] : time to initialize megatron (seconds): 8.361
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[20251103 01:19:43][rank-0/8][DEBUG] [-----------utils.py:385] : [after megatron is initialized] datetime: 2025-11-03 01:19:43 
+[20251103 01:19:43][rank-0/8][INFO ] [---------trainer.py:939] : -setup_model_and_optimizer...
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+[20251103 01:19:43][rank-0/8][WARNING] [trainer.py:200]: MegatronTrainer: patch TESpecProvider to PrimusTurboSpecProvider, `enable_primus_turbo=True` will use PrimusTurbo backend
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+[20251103 01:19:43][rank-0/8][INFO ] [--------trainer.py:1230] : use pt backend...
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+[20251103 01:19:43][rank-0/8][INFO ] [--------trainer.py:1238] : -run get_model
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+[20251103 01:19:43][rank-0/8][DEBUG] [-----------utils.py:385] : building GPT model ...
+/shared/amdgpu/home/jongseok_park2_qle/Primus/third_party/Megatron-LM/megatron/core/transformer/transformer_config.py:1458: UserWarning: Using a large number of experts (e.g. >=32) without fp32 routing. Consider enabling moe_router_dtype for better numerical stability.
+  warnings.warn(
+/shared/amdgpu/home/jongseok_park2_qle/Primus/primus/backends/megatron/core/extensions/transformer_engine_spec_provider.py:113: UserWarning: The legacy GroupedMLP will be deprecated in Megatron-Core v0.12.0. Please update the TransformerEngine to version>=1.7.0 and use TEGroupedMLP.
+  warnings.warn(
+[20251103 01:19:44][rank-0/8][DEBUG] [--------training.py:903] :  > number of parameters on (tensor, pipeline) model parallel rank (0, 0): 3182940928
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1240] : [DistributedDataParallel(
+  (module): Float16Module(
+    (module): GPTModel(
+      (embedding): LanguageModelEmbedding(
+        (word_embeddings): VocabParallelEmbedding()
+        (embedding_dropout): Dropout(p=0.0, inplace=False)
+      )
+      (rotary_pos_emb): RotaryEmbedding()
+      (decoder): TransformerBlock(
+        (layers): ModuleList(
+          (0): TransformerLayer(
+            (input_layernorm): IdentityOp()
+            (self_attention): SelfAttention(
+              (core_attention): PrimusTurboAttention(
+                (flash_attention): FlashAttention()
+                (fused_attention): FusedAttention()
+                (unfused_attention): UnfusedDotProductAttention(
+                  (scale_mask_softmax): FusedScaleMaskSoftmax()
+                  (attention_dropout): Dropout(p=0.0, inplace=False)
+                )
+              )
+              (linear_proj): TERowParallelLinear(in_features=2048, out_features=2048, bias=False, TP=1)
+              (linear_qkv): TELayerNormColumnParallelLinear(in_features=2048, out_features=6144, bias=False, TP=1)
+              (q_layernorm): RMSNorm()
+              (k_layernorm): RMSNorm()
+            )
+            (pre_cross_attn_layernorm): IdentityOp()
+            (cross_attention): IdentityOp()
+            (cross_attn_bda): IdentityFuncOp()
+            (pre_mlp_layernorm): IdentityOp()
+            (mlp): MLP(
+              (linear_fc1): TELayerNormColumnParallelLinear(in_features=2048, out_features=21888, bias=False, TP=1)
+              (linear_fc2): TERowParallelLinear(in_features=10944, out_features=2048, bias=False, TP=1)
+            )
+          )
+          (1-26): 26 x TransformerLayer(
+            (input_layernorm): IdentityOp()
+            (self_attention): SelfAttention(
+              (core_attention): PrimusTurboAttention(
+                (flash_attention): FlashAttention()
+                (fused_attention): FusedAttention()
+                (unfused_attention): UnfusedDotProductAttention(
+                  (scale_mask_softmax): FusedScaleMaskSoftmax()
+                  (attention_dropout): Dropout(p=0.0, inplace=False)
+                )
+              )
+              (linear_proj): TERowParallelLinear(in_features=2048, out_features=2048, bias=False, TP=1)
+              (linear_qkv): TELayerNormColumnParallelLinear(in_features=2048, out_features=6144, bias=False, TP=1)
+              (q_layernorm): RMSNorm()
+              (k_layernorm): RMSNorm()
+            )
+            (pre_cross_attn_layernorm): IdentityOp()
+            (cross_attention): IdentityOp()
+            (cross_attn_bda): IdentityFuncOp()
+            (pre_mlp_layernorm): RMSNorm()
+            (mlp): MoELayer(
+              (router): PrimusTopKRouter()
+              (experts): PrimusTurboGroupedMLP()
+              (shared_experts): SharedExpertMLP(
+                (linear_fc1): TEColumnParallelLinear(in_features=2048, out_features=5632, bias=False, TP=1)
+                (linear_fc2): TERowParallelLinear(in_features=2816, out_features=2048, bias=False, TP=1)
+              )
+            )
+          )
+        )
+        (final_layernorm): RMSNorm()
+      )
+      (output_layer): ColumnParallelLinear(in_features=2048, out_features=100096, bias=False, TP=1)
+    )
+  )
+)]
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1254] : -run get_megatron_optimizer
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] : [after model, optimizer, and learning rate scheduler are built] datetime: 2025-11-03 01:19:44 
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] : > building train, validation, and test datasets ...
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] :  > datasets target sizes (minimum size):
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] :     train:      32000
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] :     validation: 0
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] :     test:       0
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1045] : > building train, validation, and test datasets for GPT ...
+Unable to save MockGPTDataset indexes because path_to_cache is None
+Unable to save MockGPTDataset indexes because path_to_cache is None
+Unable to save MockGPTDataset indexes because path_to_cache is None
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1050] : > finished creating GPT datasets ...
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] : [after dataloaders are built] datetime: 2025-11-03 01:19:44 
+[20251103 01:19:44][rank-0/8][INFO ] [---------trainer.py:992] : done with setup ...
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1384] : training ...
+[20251103 01:19:44][rank-0/8][INFO ] [--------trainer.py:1528] : Setting rerun_state_machine.current_iteration to 0...
+[20251103 01:19:44][rank-0/8][INFO ] [-----import_utils.py:30] : [Primus][MegatronCompat] Loaded FullyShardedDataParallel from megatron.core.distributed.fsdp.mcore_fsdp_adapter
+[20251103 01:19:44][rank-7/8][DEBUG] [----------timers.py:430] : (min, max) time across ranks (ms):
+    model-and-optimizer-setup ......................: (998.22, 998.46)
+    train/valid/test-data-iterators-setup ..........: (15.58, 16.96)
+[20251103 01:19:44][rank-0/8][DEBUG] [-----------utils.py:385] : [before the start of training step] datetime: 2025-11-03 01:19:44 
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[aiter] start build [module_fmha_v3_fwd] under /opt/venv/lib/python3.10/site-packages/aiter/jit/build/module_fmha_v3_fwd
+[20251103 01:20:08][rank-7/8][DEBUG] [--hipify_python.py:1346] : Successfully preprocessed all matching files.
+[aiter] finish build [module_fmha_v3_fwd], cost 57.69596590s
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] waiting for baton release at /opt/venv/lib/python3.10/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[aiter] start build [module_fmha_v3_bwd] under /opt/venv/lib/python3.10/site-packages/aiter/jit/build/module_fmha_v3_bwd
+[20251103 01:21:36][rank-1/8][DEBUG] [--hipify_python.py:1346] : Successfully preprocessed all matching files.
+[aiter] finish build [module_fmha_v3_bwd], cost 57.48905012s
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> list[torch.Tensor]
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[20251103 01:22:44][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        1/      50 | consumed samples:          640 | elapsed time per iteration (ms): 180167.3/180167.3 | hip mem usage/free/total/usage_ratio: 111.03GB/80.96GB/191.98GB/57.83% | rocm mem usage/free/total/usage_ratio: 111.87GB/80.12GB/191.98GB/58.27% | throughput per GPU (TFLOP/s/GPU): 32.5/32.5 | tokens per GPU (tokens/s/GPU): 1818.8/1818.8 | learning rate: 5.000000E-06 | global batch size:   640 | lm loss: 1.158050E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:137] : Number of parameters in transformer block in billions:  15.37
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:146] : Number of parameters in embedding layers in billions: 0.41
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:150] : Total number of parameters in billions: 15.78
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:163] : Number of parameters in most loaded shard in billions: 15.7751
+[20251103 01:22:44][rank-0/8][DEBUG] [-----------utils.py:385] : compute_activation_memory_without_sp
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:270] : Activation memory footprint per transformer layer (precise, without SP): 1088.0 MB
+[20251103 01:22:44][rank-0/8][DEBUG] [theoretical_memory_usage.py:362] : Theoretical memory footprints: weight and optimizer=112832.55 MB, activation=34230.13 MB, total=147062.68 MB
+
+[20251103 01:22:44][rank-0/8][DEBUG] [-----------utils.py:275] : [Rank 0] (after 1 iterations) memory (MB) | allocated: 41077.07373046875 | max allocated: 87712.66162109375 | reserved: 100796.0 | max reserved: 100796.0
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/venv/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4814: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[20251103 01:23:07][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        2/      50 | consumed samples:         1280 | elapsed time per iteration (ms): 22776.4/101471.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | rocm mem usage/free/total/usage_ratio: 127.07GB/64.91GB/191.98GB/66.19% | throughput per GPU (TFLOP/s/GPU): 257.0/144.8 | tokens per GPU (tokens/s/GPU): 14386.8/8102.8 | learning rate: 1.000000E-05 | global batch size:   640 | lm loss: 1.158041E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:23:30][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        3/      50 | consumed samples:         1920 | elapsed time per iteration (ms): 22424.6/22424.6 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.1/261.1 | tokens per GPU (tokens/s/GPU): 14612.5/14612.5 | learning rate: 9.989295E-06 | global batch size:   640 | lm loss: 1.156773E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:23:54][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        4/      50 | consumed samples:         2560 | elapsed time per iteration (ms): 24331.7/23378.2 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 240.6/250.8 | tokens per GPU (tokens/s/GPU): 13467.2/14039.8 | learning rate: 9.957224E-06 | global batch size:   640 | lm loss: 1.153024E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:24:16][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        5/      50 | consumed samples:         3200 | elapsed time per iteration (ms): 22555.7/23104.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 259.5/253.7 | tokens per GPU (tokens/s/GPU): 14527.6/14202.4 | learning rate: 9.903926E-06 | global batch size:   640 | lm loss: 1.147938E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:24:39][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        6/      50 | consumed samples:         3840 | elapsed time per iteration (ms): 22685.4/22999.4 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 258.1/254.8 | tokens per GPU (tokens/s/GPU): 14444.6/14263.0 | learning rate: 9.829630E-06 | global batch size:   640 | lm loss: 1.143109E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:25:02][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        7/      50 | consumed samples:         4480 | elapsed time per iteration (ms): 22676.2/22934.7 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 258.2/255.5 | tokens per GPU (tokens/s/GPU): 14450.4/14300.4 | learning rate: 9.734651E-06 | global batch size:   640 | lm loss: 1.140260E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:25:24][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        8/      50 | consumed samples:         5120 | elapsed time per iteration (ms): 22449.6/22853.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.8/256.4 | tokens per GPU (tokens/s/GPU): 14596.2/14349.7 | learning rate: 9.619398E-06 | global batch size:   640 | lm loss: 1.138517E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:25:48][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration        9/      50 | consumed samples:         5760 | elapsed time per iteration (ms): 23956.2/23011.3 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 244.4/254.6 | tokens per GPU (tokens/s/GPU): 13678.3/14253.8 | learning rate: 9.484364E-06 | global batch size:   640 | lm loss: 1.136892E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:26:11][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       10/      50 | consumed samples:         6400 | elapsed time per iteration (ms): 22342.8/22927.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 262.0/255.6 | tokens per GPU (tokens/s/GPU): 14666.0/14305.3 | learning rate: 9.330127E-06 | global batch size:   640 | lm loss: 1.135227E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:26:33][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       11/      50 | consumed samples:         7040 | elapsed time per iteration (ms): 22489.6/22879.1 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.3/256.1 | tokens per GPU (tokens/s/GPU): 14570.3/14334.8 | learning rate: 9.157348E-06 | global batch size:   640 | lm loss: 1.133444E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:26:56][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       12/      50 | consumed samples:         7680 | elapsed time per iteration (ms): 22455.4/22836.7 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.7/256.6 | tokens per GPU (tokens/s/GPU): 14592.5/14360.6 | learning rate: 8.966766E-06 | global batch size:   640 | lm loss: 1.131778E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:27:18][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       13/      50 | consumed samples:         8320 | elapsed time per iteration (ms): 22375.3/22794.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.6/257.0 | tokens per GPU (tokens/s/GPU): 14644.7/14386.4 | learning rate: 8.759199E-06 | global batch size:   640 | lm loss: 1.130155E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:27:40][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       14/      50 | consumed samples:         8960 | elapsed time per iteration (ms): 22371.8/22759.5 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.7/257.4 | tokens per GPU (tokens/s/GPU): 14647.0/14408.1 | learning rate: 8.535534E-06 | global batch size:   640 | lm loss: 1.128193E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:28:04][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       15/      50 | consumed samples:         9600 | elapsed time per iteration (ms): 23945.8/22850.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 244.5/256.4 | tokens per GPU (tokens/s/GPU): 13684.2/14352.4 | learning rate: 8.296729E-06 | global batch size:   640 | lm loss: 1.126801E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:28:27][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       16/      50 | consumed samples:        10240 | elapsed time per iteration (ms): 22507.4/22826.3 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.1/256.7 | tokens per GPU (tokens/s/GPU): 14558.8/14367.2 | learning rate: 8.043807E-06 | global batch size:   640 | lm loss: 1.125128E+01 | loss scale: 1.0 | grad norm: 0.000 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:28:49][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       17/      50 | consumed samples:        10880 | elapsed time per iteration (ms): 22455.2/22801.5 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.7/256.9 | tokens per GPU (tokens/s/GPU): 14592.6/14382.2 | learning rate: 7.777851E-06 | global batch size:   640 | lm loss: 1.123391E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:29:12][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       18/      50 | consumed samples:        11520 | elapsed time per iteration (ms): 22399.4/22776.4 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.4/257.2 | tokens per GPU (tokens/s/GPU): 14628.9/14397.6 | learning rate: 7.500000E-06 | global batch size:   640 | lm loss: 1.121335E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:29:34][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       19/      50 | consumed samples:        12160 | elapsed time per iteration (ms): 22432.9/22756.2 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.0/257.4 | tokens per GPU (tokens/s/GPU): 14607.1/14409.9 | learning rate: 7.211444E-06 | global batch size:   640 | lm loss: 1.119773E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:29:57][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       20/      50 | consumed samples:        12800 | elapsed time per iteration (ms): 23346.9/22789.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 250.7/257.1 | tokens per GPU (tokens/s/GPU): 14035.2/14389.1 | learning rate: 6.913417E-06 | global batch size:   640 | lm loss: 1.118254E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:30:21][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       21/      50 | consumed samples:        13440 | elapsed time per iteration (ms): 23451.6/22823.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 249.6/256.7 | tokens per GPU (tokens/s/GPU): 13972.6/14367.2 | learning rate: 6.607198E-06 | global batch size:   640 | lm loss: 1.116339E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:30:43][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       22/      50 | consumed samples:        14080 | elapsed time per iteration (ms): 22438.5/22804.6 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.9/256.9 | tokens per GPU (tokens/s/GPU): 14603.5/14379.0 | learning rate: 6.294095E-06 | global batch size:   640 | lm loss: 1.114809E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:31:06][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       23/      50 | consumed samples:        14720 | elapsed time per iteration (ms): 22410.0/22785.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.2/257.1 | tokens per GPU (tokens/s/GPU): 14622.1/14390.6 | learning rate: 5.975452E-06 | global batch size:   640 | lm loss: 1.113295E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:31:28][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       24/      50 | consumed samples:        15360 | elapsed time per iteration (ms): 22378.5/22767.3 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.6/257.3 | tokens per GPU (tokens/s/GPU): 14642.6/14402.0 | learning rate: 5.652631E-06 | global batch size:   640 | lm loss: 1.111024E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:31:51][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       25/      50 | consumed samples:        16000 | elapsed time per iteration (ms): 22453.1/22753.6 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.7/257.4 | tokens per GPU (tokens/s/GPU): 14594.0/14410.4 | learning rate: 5.327016E-06 | global batch size:   640 | lm loss: 1.109093E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:32:15][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       26/      50 | consumed samples:        16640 | elapsed time per iteration (ms): 24075.7/22808.7 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 243.2/256.9 | tokens per GPU (tokens/s/GPU): 13610.4/14377.1 | learning rate: 5.000000E-06 | global batch size:   640 | lm loss: 1.106266E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:32:37][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       27/      50 | consumed samples:        17280 | elapsed time per iteration (ms): 22433.9/22793.7 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.0/257.0 | tokens per GPU (tokens/s/GPU): 14606.5/14386.2 | learning rate: 4.672984E-06 | global batch size:   640 | lm loss: 1.104979E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:33:00][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       28/      50 | consumed samples:        17920 | elapsed time per iteration (ms): 22513.0/22782.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.0/257.1 | tokens per GPU (tokens/s/GPU): 14555.1/14392.7 | learning rate: 4.347369E-06 | global batch size:   640 | lm loss: 1.100066E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:33:22][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       29/      50 | consumed samples:        18560 | elapsed time per iteration (ms): 22634.0/22777.4 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 258.6/257.2 | tokens per GPU (tokens/s/GPU): 14477.3/14395.9 | learning rate: 4.024549E-06 | global batch size:   640 | lm loss: 1.101711E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:33:45][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       30/      50 | consumed samples:        19200 | elapsed time per iteration (ms): 22760.3/22776.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 257.2/257.2 | tokens per GPU (tokens/s/GPU): 14397.0/14395.9 | learning rate: 3.705905E-06 | global batch size:   640 | lm loss: 1.097592E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:34:08][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       31/      50 | consumed samples:        19840 | elapsed time per iteration (ms): 22872.6/22780.1 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 255.9/257.1 | tokens per GPU (tokens/s/GPU): 14326.3/14393.5 | learning rate: 3.392803E-06 | global batch size:   640 | lm loss: 1.092526E+01 | loss scale: 1.0 | grad norm: 0.005 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:34:31][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       32/      50 | consumed samples:        20480 | elapsed time per iteration (ms): 23641.6/22808.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 247.6/256.8 | tokens per GPU (tokens/s/GPU): 13860.3/14375.7 | learning rate: 3.086583E-06 | global batch size:   640 | lm loss: 1.101622E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:34:54][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       33/      50 | consumed samples:        21120 | elapsed time per iteration (ms): 22382.0/22795.1 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.6/257.0 | tokens per GPU (tokens/s/GPU): 14640.3/14384.3 | learning rate: 2.788556E-06 | global batch size:   640 | lm loss: 1.104019E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:35:16][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       34/      50 | consumed samples:        21760 | elapsed time per iteration (ms): 22378.4/22782.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.6/257.1 | tokens per GPU (tokens/s/GPU): 14642.7/14392.3 | learning rate: 2.500000E-06 | global batch size:   640 | lm loss: 1.103784E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:35:39][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       35/      50 | consumed samples:        22400 | elapsed time per iteration (ms): 22430.6/22771.4 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.0/257.2 | tokens per GPU (tokens/s/GPU): 14608.6/14398.9 | learning rate: 2.222149E-06 | global batch size:   640 | lm loss: 1.102651E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:36:02][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       36/      50 | consumed samples:        23040 | elapsed time per iteration (ms): 22926.8/22776.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 255.3/257.2 | tokens per GPU (tokens/s/GPU): 14292.4/14395.8 | learning rate: 1.956193E-06 | global batch size:   640 | lm loss: 1.100729E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:36:26][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       37/      50 | consumed samples:        23680 | elapsed time per iteration (ms): 23929.4/22808.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 244.6/256.8 | tokens per GPU (tokens/s/GPU): 13693.6/14375.7 | learning rate: 1.703271E-06 | global batch size:   640 | lm loss: 1.098010E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:36:48][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       38/      50 | consumed samples:        24320 | elapsed time per iteration (ms): 22483.9/22799.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.4/256.9 | tokens per GPU (tokens/s/GPU): 14574.0/14381.2 | learning rate: 1.464466E-06 | global batch size:   640 | lm loss: 1.093389E+01 | loss scale: 1.0 | grad norm: 0.001 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:37:10][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       39/      50 | consumed samples:        24960 | elapsed time per iteration (ms): 22433.2/22790.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.0/257.0 | tokens per GPU (tokens/s/GPU): 14607.0/14387.3 | learning rate: 1.240801E-06 | global batch size:   640 | lm loss: 1.088034E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:37:33][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       40/      50 | consumed samples:        25600 | elapsed time per iteration (ms): 22407.9/22779.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.3/257.1 | tokens per GPU (tokens/s/GPU): 14623.4/14393.5 | learning rate: 1.033233E-06 | global batch size:   640 | lm loss: 1.083412E+01 | loss scale: 1.0 | grad norm: 0.003 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:37:56][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       41/      50 | consumed samples:        26240 | elapsed time per iteration (ms): 22728.2/22778.6 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 257.6/257.2 | tokens per GPU (tokens/s/GPU): 14417.3/14394.1 | learning rate: 8.426520E-07 | global batch size:   640 | lm loss: 1.078476E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:38:18][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       42/      50 | consumed samples:        26880 | elapsed time per iteration (ms): 22478.9/22771.1 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.4/257.2 | tokens per GPU (tokens/s/GPU): 14577.2/14398.7 | learning rate: 6.698730E-07 | global batch size:   640 | lm loss: 1.075944E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:38:42][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       43/      50 | consumed samples:        27520 | elapsed time per iteration (ms): 23863.9/22797.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 245.3/256.9 | tokens per GPU (tokens/s/GPU): 13731.2/14382.4 | learning rate: 5.156363E-07 | global batch size:   640 | lm loss: 1.072770E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:39:05][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       44/      50 | consumed samples:        28160 | elapsed time per iteration (ms): 22734.3/22796.2 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 257.5/257.0 | tokens per GPU (tokens/s/GPU): 14413.5/14383.2 | learning rate: 3.806023E-07 | global batch size:   640 | lm loss: 1.069636E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:39:27][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       45/      50 | consumed samples:        28800 | elapsed time per iteration (ms): 22520.2/22789.8 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 260.0/257.0 | tokens per GPU (tokens/s/GPU): 14550.5/14387.1 | learning rate: 2.653493E-07 | global batch size:   640 | lm loss: 1.066707E+01 | loss scale: 1.0 | grad norm: 0.003 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:39:50][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       46/      50 | consumed samples:        29440 | elapsed time per iteration (ms): 22767.1/22789.3 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 257.1/257.0 | tokens per GPU (tokens/s/GPU): 14392.7/14387.2 | learning rate: 1.703709E-07 | global batch size:   640 | lm loss: 1.066228E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:40:12][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       47/      50 | consumed samples:        30080 | elapsed time per iteration (ms): 22412.5/22780.9 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 261.2/257.1 | tokens per GPU (tokens/s/GPU): 14620.4/14392.4 | learning rate: 9.607360E-08 | global batch size:   640 | lm loss: 1.064630E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:40:35][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       48/      50 | consumed samples:        30720 | elapsed time per iteration (ms): 22813.7/22781.6 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 256.6/257.1 | tokens per GPU (tokens/s/GPU): 14363.3/14391.7 | learning rate: 4.277569E-08 | global batch size:   640 | lm loss: 1.064281E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:40:58][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       49/      50 | consumed samples:        31360 | elapsed time per iteration (ms): 23321.6/22793.1 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 251.0/257.0 | tokens per GPU (tokens/s/GPU): 14050.5/14384.5 | learning rate: 1.070538E-08 | global batch size:   640 | lm loss: 1.063443E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:41:21][rank-7/8][INFO ] [--------trainer.py:2509] :  iteration       50/      50 | consumed samples:        32000 | elapsed time per iteration (ms): 22692.3/22791.0 | hip mem usage/free/total/usage_ratio: 126.23GB/65.76GB/191.98GB/65.75% | throughput per GPU (TFLOP/s/GPU): 258.0/257.0 | tokens per GPU (tokens/s/GPU): 14440.2/14385.6 | learning rate: 0.000000E+00 | global batch size:   640 | lm loss: 1.062754E+01 | loss scale: 1.0 | grad norm: 0.002 | number of skipped iterations:   0 | number of nan iterations:   0 |
+[20251103 01:41:21][rank-0/8][DEBUG] [-----------utils.py:385] : [after training is done] datetime: 2025-11-03 01:41:21 
+[NODE-0(gpu-50)] [INFO] torchrun exited with code 0
+[NODE-0(gpu-50)]: end, time=2025.11.02 19:18:33
