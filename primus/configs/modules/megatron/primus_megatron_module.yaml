@@ -1,6 +1,6 @@
 
 # logging
-disable_tensorboard: true
+disable_tensorboard: false
 disable_wandb: true
 disable_mlflow: true
 mlflow_run_name: null

@@ -763,8 +763,8 @@ class MegatronTrainer(BaseTrainer, BaseModule):
             os.environ["CUDA_DEVICE_MAX_CONNECTIONS"] = "8"
 
         # profile
-        if args.profile:
-            args.disable_tensorboard = False
+        # if args.profile:
+        #     args.disable_tensorboard = False
 
         # checkpoint
         ckpt_path = os.path.abspath(os.path.join(exp_root_path, "checkpoints"))
@@ -1677,6 +1677,7 @@ class MegatronTrainer(BaseTrainer, BaseModule):
         while iteration < args.train_iters:
             if args.profile and torch.distributed.get_rank() in args.profile_ranks:
                 if args.use_pytorch_profiler:
+                    print(f"Profiling at iteration {iteration}")
                     prof.step()
                 elif iteration == args.profile_step_start:
                     torch.cuda.cudart().cudaProfilerStart()
@@ -1890,6 +1891,10 @@ class MegatronTrainer(BaseTrainer, BaseModule):
             pp_data_dir = os.environ.get("DUMP_PP_DIR", "output/pp_data")
             dump_pp_data(args, get_num_microbatches(), pp_data_dir)
             log_rank_0(f"pp schedule data dumped to {pp_data_dir}")
+        
+        if prof is not None:
+            prof.stop()
+            log_rank_0(f">>> Profiler stopped and trace saved to {args.tensorboard_dir}")
 
         # Flush TensorBoard, WandB writers and one-logger.
         writer = get_tensorboard_writer()

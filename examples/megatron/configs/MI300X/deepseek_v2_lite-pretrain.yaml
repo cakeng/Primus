@@ -21,9 +21,9 @@ modules:
       log_avg_reset_interval: 50
 
       # hyber parameters
-      train_iters: 50
-      micro_batch_size: 4
-      global_batch_size: 640
+      train_iters: 4
+      micro_batch_size: 10
+      global_batch_size: 240
       seq_length: ${PRIMUS_SEQ_LENGTH:4096}
       max_position_embeddings: ${PRIMUS_MAX_POSITION_EMBEDDINGS:4096}
       lr: 1.0e-5
@@ -40,10 +40,11 @@ modules:
 
       # parallel
       tensor_model_parallel_size: ${PRIMUS_TP:1}
-      pipeline_model_parallel_size: ${PRIMUS_PP:1}
-      expert_model_parallel_size: ${PRIMUS_EP:8}
+      pipeline_model_parallel_size: ${PRIMUS_PP:2}
+      expert_model_parallel_size: ${PRIMUS_EP:4}
       overlap_grad_reduce: true
       overlap_param_gather: true
+      
 
       # data
       mock_data: true
@@ -98,3 +99,12 @@ modules:
       # Cross entropy flags
       cross_entropy_fusion_impl: "te"
       cross_entropy_loss_fusion: true
+
+      # profiling
+      profile: true
+      use_pytorch_profiler: true
+      tensorboard_dir: "./output/tensorboard"
+      disable_tensorboard: false  # ADD THIS LINE!
+      profile_step_start: 2
+      profile_step_end: 3
+      profile_ranks: [0, 4]  # Profile only rank 0
