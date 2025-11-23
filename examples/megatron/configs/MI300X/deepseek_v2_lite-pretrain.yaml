@@ -96,8 +96,25 @@ modules:
 
       # sync-free moe support stage 1-2, 0 means not use sync-free moe
       # stage 2 is recommended for better performance
-      turbo_sync_free_moe_stage: 0
+      turbo_sync_free_moe_stage: 2
+      moe_shared_expert_overlap: false
+      moe_router_dtype: fp32
 
       # Cross entropy flags
       # cross_entropy_fusion_impl: "te"
       # cross_entropy_loss_fusion: true
+
+      # MoE overlap
+      # overlap_moe_expert_parallel_comm: true
+      # patch_moe_overlap: true
+      # delay_wgrad_compute: false
+      # moe_shared_expert_overlap: false
+
+      # profiling
+      profile: true
+      use_pytorch_profiler: true
+      tensorboard_dir: "./output/tensorboard"
+      disable_tensorboard: false  # ADD THIS LINE!
+      profile_step_start: 2
+      profile_step_end: 4
+      profile_ranks: [0, 4]  # Profile only rank 0
