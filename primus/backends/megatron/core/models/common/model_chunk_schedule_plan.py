@@ -17,7 +17,7 @@ from primus.backends.megatron.core.pipeline_parallel.zerobubble.zbpp_utils impor
     WeightGradStore,
 )
 
-
+_do_print = True
 class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
 
     @staticmethod
@@ -57,6 +57,10 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
         Returns:
             The output of the forward pass.
         """
+        if _do_print:
+            print(f"//// RUNNING TRANSFORMER MODEL CHUNK SCHEDULE PLAN ////")
+            _do_print = False
+
         f_input = None
         if f_schedule_plan:
             # pp output send/receive sync

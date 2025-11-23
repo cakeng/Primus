@@ -4,20 +4,20 @@ export CPUS_PER_TASK=96
 export HSA_NO_SCRATCH_RECLAIM=1 # change to 0
 export NVTE_CK_USES_BWD_V3=1 # change to 0
 
-export EXP="examples/megatron/configs/deepseek_1T-pretrain.yaml"
-# export EXP="examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml"
+# export EXP="examples/megatron/configs/deepseek_1T-pretrain.yaml"
+export EXP="examples/megatron/configs/MI300X/deepseek_v2_lite-pretrain.yaml"
 # export EXP="examples/megatron/configs/MI300X/deepseek_v3-pretrain.yaml"
 # the real number of nodes to run
-export NNODES=4
+export NNODES=1
 
-MBS=1
+MBS=8
 TP=1
 ETP=1
 
 GBS=256
 PP=2
-EP=16
-VPP=4
+EP=4
+VPP=2
 OPTIMIZER=adam
 RECOMPUTE_LAYERS=0
 RECOMPUTE_ID_START=0
@@ -69,10 +69,9 @@ bash ./examples/run_slurm_pretrain.sh --micro_batch_size $MBS \
                                       --use_pytorch_profiler True \
                                       --profile_step_start 5 \
                                       --profile_step_end 6 \
-                                      --num_layers 16 \
-                                      --num_experts 256 \
                                       --train_iters 10 2>&1 | tee $LOG_FILE
-
+                                      # --num_experts 64 \
+                                      # --num_layers 8 \
                                     #   --recompute_layer_ids_start $RECOMPUTE_ID_START \
                                     #   --moe_permute_fusion True \
                                     #   --use_turbo_token_dispatcher_fp8_alltoall False \
