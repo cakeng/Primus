@@ -57,12 +57,14 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
         Returns:
             The output of the forward pass.
         """
+        global _do_print
         if _do_print:
             print(f"//// RUNNING TRANSFORMER MODEL CHUNK SCHEDULE PLAN ////")
             _do_print = False
 
         f_input = None
         if f_schedule_plan:
+            print(f"//// RUNNING FORWARD PREPROCESS ////")
             # pp output send/receive sync
             if pre_forward is not None:
                 pre_forward(f_schedule_plan.vp_stage)
@@ -70,6 +72,7 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
             f_input = f_schedule_plan.pre_process.forward()
 
         if b_schedule_plan:
+            print(f"//// RUNNING BACKWARD PREPROCESS ////")
             b_schedule_plan.record_current_stream()
             assert b_grad is not None
             if pre_backward is not None:
@@ -85,6 +88,7 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
 
         # combined forward and backward pass for overlapped layers
         for i in range(overlapped_layers):
+            print(f"//// RUNNING OVERLAPPED LAYER {i} ////")
             f_layer = f_schedule_plan.get_layer(i)
             b_layer = b_schedule_plan.get_layer(b_num_layers - 1 - i)
             torch.cuda.nvtx.range_push(f"layer_{i}f-layer_{b_num_layers - 1 - i}b")
@@ -99,6 +103,7 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
 
         # backward pass for the remaining layers
         for i in range(overlapped_layers, b_num_layers):
+            print(f"//// RUNNING REMAINING BACKWARD LAYER {i} ////")
             b_layer = b_schedule_plan.get_layer(b_num_layers - 1 - i)
             torch.cuda.nvtx.range_push(f"layer_{b_num_layers - 1 - i}b")
             _, b_grad = TransformerLayerSchedulePlan.run(
@@ -108,6 +113,7 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
 
         # forward pass for the remaining layers
         for i in range(overlapped_layers, f_num_layers):
+            print(f"//// RUNNING REMAINING FORWARD LAYER {i} ////")
             f_layer = f_schedule_plan.get_layer(i)
             torch.cuda.nvtx.range_push(f"layer_{i}f")
             f_input, _ = TransformerLayerSchedulePlan.run(f_layer, None, f_input=f_input)
@@ -116,6 +122,7 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
         if f_schedule_plan is not None and post_forward is not None:
             # post_forward()/send_forward_recv_forward() is running in the communication stream,
             # so the p2p comm could be overlapped with the attn backward
+            print(f"//// RUNNING POST FORWARD ////")
             with torch.cuda.stream(get_comm_stream()):
                 f_schedule_plan.wait_current_stream()
                 post_forward(f_input, f_schedule_plan.vp_stage)
@@ -123,28 +130,35 @@ class TransformerModelChunkSchedulePlan(TransformerModelChunkSchedulePlanBase):
         # post_backward()/send_backward_recv_backward() is running in the computation stream,
         # so the p2p comm could be overlapped with the wgrad of attn backward
         if b_schedule_plan is not None and post_backward is not None:
+            print(f"//// RUNNING POST BACKWARD ////")
             b_schedule_plan.wait_current_stream()
             post_backward(b_grad, b_schedule_plan.vp_stage)
 
         # Delay the dw in backward pass for overlapping with the p2p comm
         if b_num_layers > 0:
+            print(f"//// RUNNING FLUSH ////")
             WeightGradStore.flush()
             WeightGradStore.pop()
 
         # post process forward
         if f_schedule_plan is not None and f_schedule_plan.post_process is not None:
+            print(f"//// RUNNING POST PROCESS FORWARD ////")
             f_input = f_schedule_plan.post_process.forward(f_input)
         # pre process backward
         if b_schedule_plan is not None:
+            print(f"//// RUNNING PRE PROCESS BACKWARD ////")
             b_schedule_plan.pre_process.backward(b_grad)
 
         if f_schedule_plan:
+            print(f"//// RUNNING WAIT CURRENT STREAM FORWARD ////")
             f_schedule_plan.wait_current_stream()
         if b_schedule_plan:
+            print(f"//// RUNNING WAIT CURRENT STREAM BACKWARD ////")
             b_schedule_plan.wait_current_stream()
 
         # Release reference as early as possible, this helps avoid memory leak.
         if b_schedule_plan is not None:
+            print(f"//// RUNNING RELEASE STATE BACKWARD ////")
             b_schedule_plan.release_state()
 
         return f_input

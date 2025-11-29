@@ -28,7 +28,7 @@ EOF
 exit 0
 fi
 
-export MASTER_PORT=${MASTER_PORT:-12345}
+export MASTER_PORT=${MASTER_PORT:-26222}
 export NNODES=${NNODES:-1}
 
 SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
