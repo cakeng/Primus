@@ -136,6 +136,8 @@ class ActivationPoolCache:
 
 
 class TrainingIteration:
+
+    _schedule_logged = False
     class Buffers:
         def __init__(self):
             # two dim array, first dim is the model chunk, second dim is the microbatch queue
@@ -215,6 +217,9 @@ class TrainingIteration:
         conf = self.iteration_config
         multi_chunks = get_virtual_pipeline_number() > 1
         bufs = self.buffers
+
+        if not TrainingIteration._schedule_logged:
+            self._log_schedule_once(conf)
 
         WeightGradStore.assert_empty()
         self.disable_grad_sync()
@@ -305,6 +310,45 @@ class TrainingIteration:
         self.activation_pool_cache.assert_empty()
         self.states.assert_empty()
         return bufs.forward_data_store
+
+    @staticmethod
+    def _should_log_schedule():
+        if not torch.distributed.is_initialized():
+            return True
+        return (
+            parallel_state.get_tensor_model_parallel_rank() == 0
+            and parallel_state.get_pipeline_model_parallel_rank() == 0
+            and parallel_state.get_data_parallel_rank() == 0
+            and (
+                parallel_state.get_virtual_pipeline_model_parallel_rank() is None
+                or parallel_state.get_virtual_pipeline_model_parallel_rank() == 0
+            )
+        )
+
+    def _log_schedule_once(self, conf: TrainingIterationConfig):
+        if TrainingIteration._schedule_logged:
+            return
+        TrainingIteration._schedule_logged = True
+        if not conf.schedules:
+            return
+        if not self._should_log_schedule():
+            return
+
+        stages = {}
+        for node in conf.schedules:
+            stages.setdefault(node.stage, []).append(node)
+
+        lines = []
+        for stage in sorted(stages):
+            stage_nodes = " ".join(
+                f"{node.type.value}{node.microbatch}(c{node.chunk},seq{node.seq_split_idx})"
+                for node in stages[stage]
+            )
+            lines.append(f"stage {stage}: {stage_nodes}")
+        payload = "\n".join(lines)
+        log_rank_0(
+            f"ZeroBubble execution schedule ({len(conf.schedules)} nodes):\n{payload}"
+        )
 
     def run_until_post_validation(self, optimizer):
         conf = self.iteration_config
