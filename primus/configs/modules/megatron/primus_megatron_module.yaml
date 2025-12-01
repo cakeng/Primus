@@ -13,6 +13,7 @@ disable_compile_dependencies: true
 #   at the iterations specified in `use_rocm_mem_info_iters`.
 use_rocm_mem_info: false
 use_rocm_mem_info_iters: [1,2]
+fine_grained_attn: false
 
 # profiling
 disable_profiler_activity_cpu: false

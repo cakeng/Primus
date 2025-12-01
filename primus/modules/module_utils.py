@@ -19,7 +19,6 @@ def set_logging_rank(rank, world_size):
     _rank = rank
     _world_size = world_size
 
-
 def log_rank_0(msg, *args, **kwargs):
     log_func = logger.info_with_caller
 
@@ -31,6 +30,7 @@ def log_rank_0(msg, *args, **kwargs):
 
     if _rank == 0:
         log_func(msg, module_name, function_name, line)
+    return (_rank == 0)
 
 
 def log_rank_last(msg, *args, **kwargs):

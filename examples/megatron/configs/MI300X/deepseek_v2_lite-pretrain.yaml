@@ -110,6 +110,9 @@ modules:
       delay_wgrad_compute: false
       moe_shared_expert_overlap: false
 
+      # fine-grained attention
+      fine_grained_attn: true
+
       # profiling
       profile: true
       use_pytorch_profiler: true

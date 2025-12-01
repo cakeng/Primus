@@ -220,6 +220,7 @@ class TrainingIteration:
 
         if not TrainingIteration._schedule_logged:
             self._log_schedule_once(conf)
+        assert False
 
         WeightGradStore.assert_empty()
         self.disable_grad_sync()
@@ -326,14 +327,6 @@ class TrainingIteration:
         )
 
     def _log_schedule_once(self, conf: TrainingIterationConfig):
-        if TrainingIteration._schedule_logged:
-            return
-        TrainingIteration._schedule_logged = True
-        if not conf.schedules:
-            return
-        if not self._should_log_schedule():
-            return
-
         stages = {}
         for node in conf.schedules:
             stages.setdefault(node.stage, []).append(node)
@@ -346,9 +339,12 @@ class TrainingIteration:
             )
             lines.append(f"stage {stage}: {stage_nodes}")
         payload = "\n".join(lines)
-        log_rank_0(
+        is_rank_0 = log_rank_0(
             f"ZeroBubble execution schedule ({len(conf.schedules)} nodes):\n{payload}"
         )
+        print(f"//// ZERO BUBBLE EXECUTION SCHEDULE ////\n{payload}")
+        print(f"ZeroBubble execution schedule ({len(conf.schedules)} nodes):\n{payload}")
+
 
     def run_until_post_validation(self, optimizer):
         conf = self.iteration_config
